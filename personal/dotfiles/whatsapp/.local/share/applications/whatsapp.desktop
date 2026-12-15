@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=WhatsApp
-Comment=Open WhatsApp Web in Zen
-Exec=flatpak run app.zen_browser.zen https://web.whatsapp.com/
-Icon=whatsapp
-Terminal=false
-Categories=Network;InstantMessaging;

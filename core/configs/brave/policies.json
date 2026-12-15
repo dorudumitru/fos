@@ -1,0 +1,25 @@
+{
+  "BraveWaybackMachineEnabled": true,
+  "BraveRewardsDisabled": true,
+  "BraveWalletDisabled": true,
+  "BraveVPNDisabled": true,
+  "BraveAIChatEnabled": false,
+  "BraveLocalAIEnabled": false,
+  "BraveNewsDisabled": true,
+  "BraveTalkDisabled": true,
+  "BravePlaylistEnabled": false,
+  "TorDisabled": true,
+
+  "BraveWebDiscoveryEnabled": false,
+  "BraveP3AEnabled": false,
+  "BraveStatsPingEnabled": false,
+  "MetricsReportingEnabled": false,
+
+  "BackgroundModeEnabled": false,
+  "HighEfficiencyModeEnabled": true,
+  "NetworkPredictionOptions": 2,
+
+  "PasswordManagerEnabled": false,
+  "AutofillAddressEnabled": false,
+  "AutofillCreditCardEnabled": false
+}

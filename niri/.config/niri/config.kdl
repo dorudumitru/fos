@@ -251,7 +251,7 @@ recent-windows {
 // Default Named Workspaces
 workspace "kitty"
 workspace "bitwarden"
-workspace "zen"
+workspace "brave"
 workspace "whatsapp"
 workspace "ide"
 
