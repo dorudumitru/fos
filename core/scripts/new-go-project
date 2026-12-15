@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+fail() { echo "new-go-project: $*" >&2; exit 1; }
+usage() {
+  echo "Usage: new-go-project NAME [--path DIR] [--ide code|idea|tmux]"
+  echo "Use --name NAME instead of a positional name. Defaults to ~/Projects/personal and tmux."
+}
+
+name=''
+base=$HOME/Projects/personal
+ide=tmux
+while (( $# )); do
+  case $1 in
+    -h|--help) usage; exit 0 ;;
+    --name|--path|--ide)
+      [[ -n ${2:-} && $2 != --* ]] || fail "Missing value for $1"
+      case $1 in
+        --name) [[ -z $name ]] || fail "Specify the name only once"; name=$2 ;;
+        --path) base=$2 ;;
+        --ide) ide=$2 ;;
+      esac
+      shift 2 ;;
+    -*) fail "Unknown option: $1" ;;
+    *) [[ -z $name ]] || fail "Unexpected argument: $1"; name=$1; shift ;;
+  esac
+done
+[[ -n $name && $name != */* && $name != . && $name != .. ]] || fail "Provide a single project directory name"
+case $ide in
+  tmux) launcher=tmux-sessionizer ;;
+  idea) launcher=intellij ;;
+  code) launcher=code ;;
+  *) fail "Choose --ide code, idea or tmux" ;;
+esac
+
+template=$HOME/Documents/Go/Makefile
+[[ -f $template && -r $template ]] || fail "Cannot read $template"
+command -v "$launcher" >/dev/null || fail "Missing launcher: $launcher"
+mkdir -p -- "$base"
+project=$(realpath -- "$base")/$name
+mkdir -- "$project" || fail "Cannot create $project. Existing projects are preserved."
+if ! cp -- "$template" "$project/Makefile"; then
+  rm -f -- "$project/Makefile"
+  rmdir -- "$project"
+  fail "Could not copy $template"
+fi
+"$launcher" "$project" || fail "Could not open the project. Files are in $project"

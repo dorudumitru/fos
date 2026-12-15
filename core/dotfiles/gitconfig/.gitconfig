@@ -1,0 +1,36 @@
+[init]
+	defaultBranch = main
+
+[core]
+  pager = delta
+
+[interactive]
+  diffFilter = delta --color-only
+
+[include]
+    path = ~/.config/delta/themes.gitconfig
+
+[delta]
+  side-by-side = true
+  line-numbers = true
+  features = catppuccin-macchiato
+
+[merge]
+  tool = nvimdiff
+
+[mergetool]
+  keepBackup = false
+  prompt = true
+
+[mergetool "nvimdiff"]
+  layout = "LOCAL,BASE,REMOTE / MERGED"
+
+[user]
+	email = doru.g.dumitru@gmail.com
+	name = Doru Dumitru
+[credential "https://github.com"]
+	helper = 
+	helper = !/nix/store/kp05nygc1wzpwrrdz9inn9pxvaiziwcq-gh-2.103.3/bin/.gh-wrapped auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/nix/store/kp05nygc1wzpwrrdz9inn9pxvaiziwcq-gh-2.103.3/bin/.gh-wrapped auth git-credential

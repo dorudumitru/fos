@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+fail() { echo "tmux-sessionizer: $*" >&2; exit 1; }
+command -v tmux >/dev/null || fail "tmux is not installed"
+(( $# <= 1 )) || fail "Usage: tmux-sessionizer [directory]"
+if (( $# )); then
+  [[ -d $1 ]] || fail "No such directory: $1"
+  selected=$(realpath -- "$1")
+else
+  scripts=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
+  selected=$("$scripts/find-project")
+  [[ -n $selected ]] || exit 0
+fi
+
+name=$(basename -- "$selected" | tr -d '\n' | tr -cs '[:alnum:]' '_')
+if ! tmux has-session -t "=$name" 2>/dev/null; then
+  tmux new-session -ds "$name" -c "$selected" || fail "Could not create session $name"
+fi
+if [[ -z ${TMUX:-} ]]; then
+  exec tmux attach-session -t "=$name"
+else
+  exec tmux switch-client -t "=$name"
+fi

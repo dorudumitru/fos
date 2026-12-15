@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Source this file to change directory, or execute it to print the selected path.
+_fos_find_project() {
+  local selected candidates cmd rc
+  if [ "$#" -gt 1 ]; then
+    echo "Usage: find-project [directory]" >&2
+    return 2
+  elif [ "$#" -eq 1 ]; then
+    selected=$1
+  else
+    for cmd in fd fzf; do
+      command -v "$cmd" >/dev/null || { echo "find-project: missing $cmd" >&2; return 1; }
+    done
+    candidates=$(fd . "$HOME/Projects" -t d --min-depth 1 --max-depth 3 --hidden \
+      -E .git -E node_modules -E .next -E dist -E build -E coverage -E .turbo \
+      -E .cache -E target -E .venv -E venv -E __pycache__ -E .idea -E .vscode) || return 1
+    [[ -n $candidates ]] || return 0
+    selected=$(fzf <<< "$candidates") || {
+      rc=$?
+      case $rc in 1|130) return 0 ;; *) return "$rc" ;; esac
+    }
+    [[ -n $selected ]] || return 0
+  fi
+  [[ -d $selected ]] || { echo "find-project: no such directory: $selected" >&2; return 1; }
+  CDPATH='' builtin cd -- "$selected" || return 1
+  if [[ -n ${BASH_VERSION:-} && ${BASH_SOURCE[0]:-} == "$0" ]]; then
+    printf '%s\n' "$PWD"
+  fi
+}
+
+if _fos_find_project "$@"; then
+  unset -f _fos_find_project
+else
+  unset -f _fos_find_project
+  return 1 2>/dev/null || exit 1
+fi

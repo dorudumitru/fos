@@ -1,0 +1,471 @@
+" ============================================================================
+" LEADER
+" ============================================================================
+
+let mapleader = " "
+let maplocalleader = "\\"
+
+" ============================================================================
+" PLUGINS
+" ============================================================================
+
+set VimEverywhere
+set classtextobj
+set argtextobj
+set functextobj
+set NERDTree
+set highlightedyank
+set matchit
+set surround
+set commentary
+set which-key
+
+" WhichKey appearance
+let g:WhichKey_PrefixColor = "#c6a0f6"
+let g:WhichKey_CommandColor = "#f4dbd6"
+let g:WhichKey_PrefixStyle = "bold"
+let g:WhichKey_KeyStyle = "italic"
+let g:WhichKey_FontFamily = "JetBrains Mono Medium"
+let g:WhichKey_FontSize = 12
+let g:WhichKey_SortOrder = "by_key_prefix_first"
+let g:WhichKey_ShowTypedSequence = "false"
+let g:WhichKey_DefaultTriggers = ['<leader>', '[', ']']
+
+" ============================================================================
+" EDITOR SETTINGS
+" ============================================================================
+
+set notimeout
+
+set showmode
+set showcmd
+set scrolloff=8
+set sidescrolloff=8
+
+set ignorecase
+set smartcase
+set incsearch
+set nohlsearch
+
+set number
+set relativenumber
+set visualbell
+
+set ideajoin
+set ideastatusicon=gray
+
+set ideaeditor+=chat
+set ideaeditor+=main
+set ideascrollcursor
+
+" ============================================================================
+" GENERAL KEYMAPS
+" ============================================================================
+
+" Save
+nnoremap <C-s> :w<CR>
+inoremap <C-s> <Esc>:w<CR>
+xnoremap <C-s> <Esc>:w<CR>
+
+" Search navigation
+nnoremap n nzzzv
+nnoremap N Nzzzv
+
+" Clear search highlighting
+nnoremap <Esc> :nohlsearch<CR>
+
+" Keep cursor centered while scrolling
+nnoremap <C-d> <C-d>zz
+nnoremap <C-u> <C-u>zz
+
+" Move selected lines
+" vnoremap J :m '>+1<CR>gv=gv
+" vnoremap K :m '<-2<CR>gv=gv
+
+nnoremap <A-j> :m .+1<CR>==
+nnoremap <A-k> :m .-2<CR>==
+
+inoremap <A-j> <Esc>:m .+1<CR>==gi
+inoremap <A-k> <Esc>:m .-2<CR>==gi
+
+xnoremap <A-j> :m '>+1<CR>gv=gv
+xnoremap <A-k> :m '<-2<CR>gv=gv
+
+" Visual indentation
+xnoremap < <gv
+xnoremap > >gv
+
+" Clipboard yank
+nnoremap <leader>y "+y
+xnoremap <leader>y "+y
+
+" Visual paste without replacing register
+xnoremap <leader>p "_dP
+
+" ============================================================================
+" WINDOW NAVIGATION
+" ============================================================================
+
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+" ============================================================================
+" BUFFER MANAGEMENT
+" ============================================================================
+
+" Previous / next buffer
+nmap H <Action>(PreviousTab)
+nmap L <Action>(NextTab)
+
+" Buffer operations
+nmap <leader>bb <Action>(Switcher)
+nmap <leader>bd <Action>(CloseContent)
+nmap <leader>bo <Action>(CloseAllEditorsButActive)
+nmap <leader>bD <Action>(CloseAllEditors)
+nmap <leader>bp <Action>(PinActiveEditorTab)
+nmap <leader>bP <Action>(CloseAllUnpinnedEditors)
+
+" ============================================================================
+" FILE NAVIGATION
+" ============================================================================
+
+" Find
+nmap <leader><space> <Action>(GotoFile)
+nmap <leader>fr <Action>(RecentFiles)
+nmap <leader>fc <Action>(FindInPath)
+nmap <leader>fC <Action>(ReplaceInPath)
+nmap <leader>fl <Action>(RecentLocations)
+nmap <leader>fn <Action>(NewScratchFile)
+nmap <leader>fo <Action>(OpenFile)
+
+" Explorer: NERDTree
+nnoremap <leader>e :NERDTreeToggle<CR>
+
+" Other file operations
+nmap <leader>fy <Action>(CopyAbsolutePath)
+nmap <leader>fm <Action>(ManageRecentProjects)
+nmap <leader>fh <Action>(LocalHistory.ShowHistory)
+nmap <leader>fP <Action>(ShowFilePath)
+nmap <leader>fi <Action>(SelectIn)
+nmap <leader>fs <Action>(SaveAll)
+
+" ============================================================================
+" CODE NAVIGATION
+" ============================================================================
+
+nmap gd <Action>(GotoDeclaration)
+nmap gD <Action>(GotoTypeDeclaration)
+nmap gI <Action>(GotoImplementation)
+nmap gy <Action>(GotoTypeDeclaration)
+
+nmap gr <Action>(ShowUsages)
+
+nmap K <Action>(QuickJavaDoc)
+nmap gK <Action>(ParameterInfo)
+
+" Hierarchies
+nmap gic <Action>(CallHierarchy)
+nmap goc <Action>(MethodHierarchy)
+
+" Super method
+nmap go <Action>(GotoSuperMethod)
+
+" Tests
+nmap gT <Action>(GotoTest)
+
+" Method navigation
+nmap [[ <Action>(MethodUp)
+nmap ]] <Action>(MethodDown)
+
+" Custom comment and yank
+vnoremap gy ygv :Commentary<CR>
+
+" ============================================================================
+" CODE ACTIONS AND REFACTORING
+" ============================================================================
+
+map <leader>ca <Action>(ShowIntentionActions)
+map <leader>cr <Action>(RenameElement)
+map <leader>ct <Action>(Refactorings.QuickListPopupAction)
+
+nmap <leader>cc <Action>(ChangeSignature)
+map <leader>cv <Action>(IntroduceVariable)
+nmap <leader>ci <Action>(Inline)
+map <leader>cf <Action>(ReformatCode)
+map <leader>cm <Action>(ExtractMethod)
+map <leader>cC <Action>(IntroduceConstant)
+map <leader>cp <Action>(IntroduceParameter)
+nmap <leader>co <Action>(OptimizeImports)
+nmap <leader>cO <Action>(IntroduceParameterObject)
+nmap <leader>ce <Action>(EncapsulateFields)
+nmap <leader>cI <Action>(InspectCode)
+nmap <leader>cG <Action>(Generate)
+
+" ============================================================================
+" INFORMATION
+" ============================================================================
+
+nmap <leader>ie <Action>(ShowErrorDescription)
+map <leader>it <Action>(ExpressionTypeInfo)
+nmap <leader>ip <Action>(ParameterInfo)
+nmap <leader>ij <Action>(QuickJavaDoc)
+nmap <leader>if <Action>(FileStructurePopup)
+nmap <leader>iU <Action>(ShowUmlDiagram)
+nmap <leader>ih <Action>(CallHierarchy)
+nmap <leader>iu <Action>(ShowUsages)
+nmap <leader>im <Action>(MethodHierarchy)
+
+" ============================================================================
+" DIAGNOSTICS
+" LazyVim: <leader>x
+" ============================================================================
+
+nmap ]d <Action>(GotoNextError)
+nmap [d <Action>(GotoPreviousError)
+
+nmap <leader>cd <Action>(ShowErrorDescription)
+nmap <leader>xx <Action>(ActivateProblemsViewToolWindow)
+
+" ============================================================================
+" SEARCH
+" ============================================================================
+
+nmap <leader>sa <Action>(GotoAction)
+nmap <leader>ss <Action>(GotoSymbol)
+nmap <leader>st <Action>(TextSearchAction)
+nmap <leader>su <Action>(FindUsages)
+
+" ============================================================================
+" RUN AND TEST
+" ============================================================================
+
+nmap <leader>rm <Action>(RunMenu)
+nmap <leader>rx <Action>(Run)
+nmap <leader>rd <Action>(Debug)
+nmap <leader>rn <Action>(RunClass)
+nmap <leader>rc <Action>(ContextRun)
+nmap <leader>rr <Action>(Rerun)
+nmap <leader>rR <Action>(CompileFile)
+nmap <leader>rf <Action>(RerunFailedTests)
+nmap <leader>rs <Action>(Stop)
+nmap <leader>rC <Action>(ChooseRunConfiguration)
+
+" ============================================================================
+" DEBUGGING
+" ============================================================================
+
+nmap <leader>dx <Action>(Debug)
+nmap <leader>db <Action>(ToggleLineBreakpoint)
+nmap <leader>dc <Action>(Resume)
+nmap <leader>dv <Action>(ViewBreakpoints)
+nmap <leader>de <Action>(EditBreakpoint)
+nmap <leader>dm <Action>(XDebugger.MuteBreakpoints)
+
+nmap <leader>dC <Action>(RunToCursor)
+nmap <leader>di <Action>(StepInto)
+nmap <leader>do <Action>(StepOver)
+nmap <leader>dO <Action>(StepOut)
+map <leader>dr <Action>(EvaluateExpression)
+nmap <leader>dt <Action>(ActivateDebugToolWindow)
+
+" ============================================================================
+" GIT
+" ============================================================================
+
+nmap <leader>gg <Action>(Vcs.Show.Local.Changes)
+nmap <leader>gb <Action>(Git.Branches)
+nmap <leader>gf <Action>(Git.Fetch)
+nmap <leader>gp <Action>(Vcs.Push)
+nmap <leader>gP <Action>(Git.Commit.And.Push.Executor)
+nmap <leader>gc <Action>(CheckinProject)
+nmap <leader>gl <Action>(Vcs.Show.Log)
+nmap <leader>gu <Action>(Vcs.UpdateProject)
+nmap <leader>gr <Action>(Vcs.RollbackChangedLines)
+nmap <leader>gt <Action>(ActivateVersionControlToolWindow)
+nmap <leader>go <Action>(Github.View.Pull.Request)
+nmap <leader>gm <Action>(VcsGroups)
+
+" ============================================================================
+" WINDOWS
+" ============================================================================
+
+nmap <leader>wv <Action>(SplitVertically)
+nmap <leader>wh <Action>(SplitHorizontally)
+nmap <leader>wu <Action>(Unsplit)
+nmap <leader>wm <Action>(MoveEditorToOppositeTabGroup)
+
+nmap <leader>wb <Action>(Back)
+nmap <leader>wf <Action>(Forward)
+
+" LazyVim-style split shortcuts
+nmap <leader>- <Action>(SplitHorizontally)
+nmap <leader>\| <Action>(SplitVertically)
+
+" ============================================================================
+" TAB MANAGEMENT
+" ============================================================================
+
+nmap <leader>tp <Action>(PinActiveEditorTab)
+nmap <leader>tx <Action>(CloseContent)
+nmap <leader>tX <Action>(CloseAllEditors)
+nmap <leader>tA <Action>(CloseAllEditorsButActive)
+nmap <leader>tP <Action>(CloseAllUnpinnedEditors)
+
+" ============================================================================
+" UI
+" ============================================================================
+
+nmap <leader>uz <Action>(ToggleZenMode)
+nmap <leader>ud <Action>(ToggleDistractionFreeMode)
+nmap <leader>uf <Action>(ToggleFullScreen)
+nmap <leader>ut <Action>(ActivateProjectToolWindow)
+
+" ============================================================================
+" GENERATION AND COMPLETION
+" ============================================================================
+
+nmap <A-n> <Action>(Generate)
+imap <S-CR> <Action>(EditorCompleteStatement)
+
+" ============================================================================
+" WHICHKEY DESCRIPTIONS
+" ============================================================================
+
+" Buffers
+let g:WhichKeyDesc_buffers = "<leader>b Buffers"
+let g:WhichKeyDesc_buffer_switch = "<leader>bb Switch Buffer"
+let g:WhichKeyDesc_buffer_close = "<leader>bd Close Buffer"
+let g:WhichKeyDesc_buffer_close_others = "<leader>bo Close Other Buffers"
+let g:WhichKeyDesc_buffer_close_all = "<leader>bD Close All Editors"
+let g:WhichKeyDesc_buffer_pin = "<leader>bp Pin Buffer"
+let g:WhichKeyDesc_buffer_close_all_unpinned = "<leader>bP Close Unpinned Buffers"
+
+" File navigation
+let g:WhichKeyDesc_find = "<leader>f Find"
+let g:WhichKeyDesc_find_recent = "<leader>fr Recent Files"
+let g:WhichKeyDesc_find_content = "<leader>fc Find in Files"
+let g:WhichKeyDesc_find_replace = "<leader>fC Replace in Files"
+let g:WhichKeyDesc_find_locations = "<leader>fl Recent Locations"
+let g:WhichKeyDesc_find_new = "<leader>fn New Scratch File"
+let g:WhichKeyDesc_find_open = "<leader>fo Open File"
+let g:WhichKeyDesc_find_path = "<leader>fy Copy File Path"
+let g:WhichKeyDesc_find_projects = "<leader>fm Recent Projects"
+let g:WhichKeyDesc_find_history = "<leader>fh Local History"
+let g:WhichKeyDesc_find_show_path = "<leader>fP Show File Path"
+let g:WhichKeyDesc_find_select = "<leader>fi Select In"
+let g:WhichKeyDesc_find_save = "<leader>fs Save All"
+
+" Code
+let g:WhichKeyDesc_code = "<leader>c Code"
+let g:WhichKeyDesc_code_actions = "<leader>ca Code Actions"
+let g:WhichKeyDesc_code_rename = "<leader>cr Rename"
+let g:WhichKeyDesc_code_refactor = "<leader>ct Refactor This"
+let g:WhichKeyDesc_code_signature = "<leader>cc Change Signature"
+let g:WhichKeyDesc_code_variable = "<leader>cv Introduce Variable"
+let g:WhichKeyDesc_code_inline = "<leader>ci Inline"
+let g:WhichKeyDesc_code_format = "<leader>cf Format"
+let g:WhichKeyDesc_code_method = "<leader>cm Extract Method"
+let g:WhichKeyDesc_code_constant = "<leader>cC Introduce Constant"
+let g:WhichKeyDesc_code_parameter = "<leader>cp Introduce Parameter"
+let g:WhichKeyDesc_code_imports = "<leader>co Optimize Imports"
+let g:WhichKeyDesc_code_parameter_object = "<leader>cO Parameter Object"
+let g:WhichKeyDesc_code_encapsulate = "<leader>ce Encapsulate Fields"
+let g:WhichKeyDesc_code_inspect = "<leader>cI Inspect Code"
+let g:WhichKeyDesc_code_generate = "<leader>cG Generate"
+
+" Debug
+let g:WhichKeyDesc_debug = "<leader>d Debug"
+let g:WhichKeyDesc_debug_execute = "<leader>dx Debug"
+let g:WhichKeyDesc_debug_breakpoint = "<leader>db Toggle Breakpoint"
+let g:WhichKeyDesc_debug_continue = "<leader>dc Continue"
+let g:WhichKeyDesc_debug_view = "<leader>dv View Breakpoints"
+let g:WhichKeyDesc_debug_edit = "<leader>de Edit Breakpoint"
+let g:WhichKeyDesc_debug_mute = "<leader>dm Mute Breakpoints"
+let g:WhichKeyDesc_debug_cursor = "<leader>dC Run to Cursor"
+let g:WhichKeyDesc_debug_into = "<leader>di Step Into"
+let g:WhichKeyDesc_debug_over = "<leader>do Step Over"
+let g:WhichKeyDesc_debug_out = "<leader>dO Step Out"
+let g:WhichKeyDesc_debug_resume = "<leader>dr Evaluate Expression"
+let g:WhichKeyDesc_debug_tool = "<leader>dt Debug Tool Window"
+
+" Git
+let g:WhichKeyDesc_git = "<leader>g Git"
+let g:WhichKeyDesc_git_status = "<leader>gg Git Status"
+let g:WhichKeyDesc_git_branches = "<leader>gb Git Branches"
+let g:WhichKeyDesc_git_fetch = "<leader>gf Git Fetch"
+let g:WhichKeyDesc_git_push = "<leader>gp Git Push"
+let g:WhichKeyDesc_git_commit_push = "<leader>gP Commit and Push"
+let g:WhichKeyDesc_git_commit = "<leader>gc Commit"
+let g:WhichKeyDesc_git_log = "<leader>gl Git Log"
+let g:WhichKeyDesc_git_update = "<leader>gu Update Project"
+let g:WhichKeyDesc_git_rollback = "<leader>gr Rollback Changes"
+let g:WhichKeyDesc_git_tool = "<leader>gt Version Control"
+let g:WhichKeyDesc_git_pull_requests = "<leader>go Pull Requests"
+let g:WhichKeyDesc_git_menu = "<leader>gm Git Menu"
+
+" Information
+let g:WhichKeyDesc_info = "<leader>i Information"
+let g:WhichKeyDesc_info_error = "<leader>ie Error Description"
+let g:WhichKeyDesc_info_type = "<leader>it Expression Type"
+let g:WhichKeyDesc_info_parameter = "<leader>ip Parameter Info"
+let g:WhichKeyDesc_info_javadoc = "<leader>ij JavaDoc"
+let g:WhichKeyDesc_info_structure = "<leader>if File Structure"
+let g:WhichKeyDesc_info_uml = "<leader>iU UML Diagram"
+let g:WhichKeyDesc_info_call = "<leader>ih Call Hierarchy"
+let g:WhichKeyDesc_info_usages = "<leader>iu Usages"
+let g:WhichKeyDesc_info_method = "<leader>im Method Hierarchy"
+
+" Run
+let g:WhichKeyDesc_run = "<leader>r Run"
+let g:WhichKeyDesc_run_menu = "<leader>rm Run Menu"
+let g:WhichKeyDesc_run_default = "<leader>rx Run"
+let g:WhichKeyDesc_run_debug = "<leader>rd Debug"
+let g:WhichKeyDesc_run_class = "<leader>rn Run Class"
+let g:WhichKeyDesc_run_context = "<leader>rc Context Run"
+let g:WhichKeyDesc_run_rerun = "<leader>rr Rerun"
+let g:WhichKeyDesc_run_compile = "<leader>rR Compile File"
+let g:WhichKeyDesc_run_failed = "<leader>rf Rerun Failed Tests"
+let g:WhichKeyDesc_run_stop = "<leader>rs Stop"
+let g:WhichKeyDesc_run_configuration = "<leader>rC Choose Configuration"
+
+" Search
+let g:WhichKeyDesc_search = "<leader>s Search"
+let g:WhichKeyDesc_search_action = "<leader>sa Search Actions"
+let g:WhichKeyDesc_search_symbol = "<leader>ss Search Symbols"
+let g:WhichKeyDesc_search_text = "<leader>st Search Text"
+let g:WhichKeyDesc_search_usages = "<leader>su Find Usages"
+
+" Windows
+let g:WhichKeyDesc_window = "<leader>w Windows"
+let g:WhichKeyDesc_window_vertical = "<leader>wv Split Vertically"
+let g:WhichKeyDesc_window_horizontal = "<leader>wh Split Horizontally"
+let g:WhichKeyDesc_window_unsplit = "<leader>wu Unsplit"
+let g:WhichKeyDesc_window_move = "<leader>wm Move Editor"
+let g:WhichKeyDesc_window_back = "<leader>wb Back"
+let g:WhichKeyDesc_window_forward = "<leader>wf Forward"
+
+" Tabs
+let g:WhichKeyDesc_tabs = "<leader>t Tabs"
+let g:WhichKeyDesc_tabs_pin = "<leader>tp Pin Tab"
+let g:WhichKeyDesc_tabs_close = "<leader>tx Close Tab"
+let g:WhichKeyDesc_tabs_close_all = "<leader>tX Close All Tabs"
+let g:WhichKeyDesc_tabs_close_others = "<leader>tA Close Other Tabs"
+let g:WhichKeyDesc_tabs_close_unpinned = "<leader>tP Close Unpinned Tabs"
+
+" UI
+let g:WhichKeyDesc_ui = "<leader>u UI"
+let g:WhichKeyDesc_ui_zen = "<leader>uz Zen Mode"
+let g:WhichKeyDesc_ui_distraction = "<leader>ud Distraction-Free Mode"
+let g:WhichKeyDesc_ui_fullscreen = "<leader>uf Full Screen"
+let g:WhichKeyDesc_ui_project = "<leader>ut Project Tool Window"
+
+" Diagnostics
+let g:WhichKeyDesc_diagnostics = "<leader>x Diagnostics"
+let g:WhichKeyDesc_diagnostics_problems = "<leader>xx Problems"
+
+" ============================================================================
+" END
+" ============================================================================
+
