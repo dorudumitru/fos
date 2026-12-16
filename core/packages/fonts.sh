@@ -2,7 +2,7 @@
 # depends: base
 set -eo pipefail
 
-sudo dnf install rsms-inter-fonts jetbrains-mono-fonts -y
+sudo dnf install rsms-inter-fonts jetbrains-mono-fonts fira-code-fonts -y
 
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT

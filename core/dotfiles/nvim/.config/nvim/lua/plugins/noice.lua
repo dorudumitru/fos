@@ -14,14 +14,6 @@ return {
         filter = {
           event = "lsp",
           kind = "progress",
-          find = "sonarlint",
-        },
-        opts = { skip = true },
-      },
-      {
-        filter = {
-          event = "lsp",
-          kind = "progress",
           find = "pyright",
         },
         opts = { skip = true },

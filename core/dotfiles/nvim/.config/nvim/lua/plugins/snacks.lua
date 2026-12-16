@@ -23,7 +23,6 @@ return {
           },
           patterns = {
             ".git",
-            ".project",
             "Makefile",
             "Cargo.toml",
             "go.mod",

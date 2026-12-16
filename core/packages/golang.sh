@@ -27,7 +27,9 @@ get_arch() {
   x86_64) echo "amd64" ;;
   aarch64 | arm64) echo "arm64" ;;
   armv7l) echo "armv6l" ;;
-  *) echo "Unsupported architecture: $arch" >&2; exit 1 ;;
+  *)
+    echo "Unsupported architecture: $arch" >&2; exit 1
+    ;;
   esac
 }
 
@@ -36,9 +38,13 @@ get_os() {
   os=$(uname -s | tr '[:upper:]' '[:lower:]')
   case $os in
   linux | darwin) echo "$os" ;;
-  *) echo "Unsupported OS: $os" >&2; exit 1 ;;
+  *)
+    echo "Unsupported OS: $os" >&2; exit 1
+    ;;
   esac
 }
+
+sudo dnf install golangci-lint -y
 
 [[ ! -x /usr/local/go/bin/go ]] || exit 0
 if [[ -e /usr/local/go ]]; then
