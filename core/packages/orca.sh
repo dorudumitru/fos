@@ -38,11 +38,4 @@ curl -fL "${asset[0]}" -o "$tmp/orca.rpm"
 
 sudo dnf install -y --nogpgcheck "$tmp/orca.rpm"
 
-shopt -s nullglob
-appimages=("$HOME/Applications"/orca-linux*.AppImage)
-shopt -u nullglob
-if (( ${#appimages[@]} )); then
-  echo "[NOTE] Orca AppImage still present: ${appimages[0]}"
-  echo "Remove it and its desktop entry to keep only the RPM install."
-fi
 echo "Run Orca once to finish setup and register the orca CLI."
