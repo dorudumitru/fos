@@ -12,7 +12,7 @@
   "symbols.hidesExplorerArrows": false,
 
   // FONT
-  "editor.fontFamily": "Lilex, MonoLisa Medium, JetBrains Mono Medium, Symbols Nerd Font",
+  "editor.fontFamily": "Lilex, JetBrains Mono Medium, Symbols Nerd Font",
   "editor.fontWeight": "500",
   "editor.fontSize": 15,
   "editor.lineHeight": 1.4,
@@ -221,4 +221,5 @@
     "org.mockito.ArgumentMatchers.*",
     "org.mockito.Answers.*",
   ],
+  "claudeCode.newLook": true,
 }

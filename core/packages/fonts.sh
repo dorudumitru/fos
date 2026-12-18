@@ -16,7 +16,7 @@ download_symbols() {
 download_lilex() {
   local url=https://github.com/mishamyrt/Lilex/releases/latest/download/Lilex.zip
   curl -fsSL "$url" -o "$tmp/lilex.zip"
-  unzip -j "$tmp/lilex.zip" "variable/*.ttf" -d "$1"
+  unzip -j "$tmp/lilex.zip" "variable/*.ttf" "ttf/*.ttf" -d "$1"
   mv "$1/Lilex[wght].ttf" "$1/Lilex-Variable.ttf"
   mv "$1/Lilex-Italic[wght].ttf" "$1/Lilex-Italic-Variable.ttf"
 }
@@ -54,4 +54,7 @@ install_fonts() {
 }
 
 install_fonts SymbolsNerdFont download_symbols SymbolsNerdFont-Regular.ttf SymbolsNerdFontMono-Regular.ttf
-install_fonts Lilex download_lilex Lilex-Variable.ttf Lilex-Italic-Variable.ttf
+install_fonts Lilex download_lilex \
+  Lilex-{Variable,Italic-Variable}.ttf \
+  Lilex-{Regular,Italic}.ttf \
+  Lilex-{Thin,ExtraLight,Medium,Bold}{,Italic}.ttf
