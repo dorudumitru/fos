@@ -268,3 +268,4 @@ include "dms/windowrules.kdl"
 // Overrides
  include optional=true "binds-override.kdl"
  include optional=true "layout-override.kdl"
+include "dms/animations.kdl"
