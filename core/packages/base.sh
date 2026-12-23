@@ -11,4 +11,7 @@ sudo dnf install -y \
   gcc-c++ \
   make \
   fontconfig \
-  python3
+  python3 \
+  gnome-keyring \
+  gnome-keyring-pam \
+  jq
